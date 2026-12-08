@@ -14,7 +14,7 @@ Streamable HTTP. Send JSON-RPC with:
 - `Accept: application/json, text/event-stream`
 - `MCP-Protocol-Version: 2025-06-18` (or another version the server card lists)
 
-POST only. A GET returns HTTP 405 and a JSON-RPC error, `Method not allowed`.
+MCP clients POST. A GET whose `Accept` names `text/html` gets a short guide page, and one that names `text/markdown` (or `https://www.locallista.com/mcp.md`) gets the same guide as Markdown. Any other GET returns HTTP 405 and a JSON-RPC error, `Method not allowed`.
 
 A session id was not required. `notifications/initialized` returned HTTP 202 with an empty body. `tools/list` then returned the seven tools below. The server advertises tools and resources (`listChanged: true`). `prompts/list` returned method not found. There are no resource templates.
 
