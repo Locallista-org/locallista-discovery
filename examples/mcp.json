@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "locallista": {
+      "type": "streamable-http",
+      "url": "https://www.locallista.com/mcp"
+    }
+  }
+}
