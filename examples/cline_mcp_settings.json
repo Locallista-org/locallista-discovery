@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "locallista": {
+      "type": "streamableHttp",
+      "url": "https://www.locallista.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
