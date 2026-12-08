@@ -3,7 +3,7 @@
 This file is for an agent installing Locallista (Cline and similar). The server is already hosted. There is nothing to clone, build, or run, and there is no API key.
 
 - Endpoint: `https://www.locallista.com/mcp`
-- Transport: Streamable HTTP. POST only. A GET returns HTTP 405.
+- Transport: Streamable HTTP. MCP clients POST to it. A browser that opens the address gets a short guide (`Accept: text/markdown` or `/mcp.md` gives the same guide as Markdown); any other GET returns HTTP 405.
 - Protocol: the server completed `initialize` with `2025-06-18`. The server card also lists `2025-11-25`, `2025-03-26`, `2024-11-05` and `2024-10-07`.
 - Auth: none for search and browse. `get_contact_details` and `send_request` use OAuth 2.1 with PKCE, scope `contacts`. The person signs in to their own free Locallista account. Do not invent a token, and do not ask the person for a code or a password in chat.
 - Docs: https://www.locallista.com/en/agents

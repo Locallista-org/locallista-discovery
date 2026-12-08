@@ -60,3 +60,8 @@ Details you do receive are for that person only. Do not paste them into a docume
 - How businesses are screened: https://www.locallista.com/en/how-are-businesses-screened
 - How reviews are published: https://www.locallista.com/en/reviews-publishing-rules
 - Guarantee: https://www.locallista.com/en/how-the-locallista-guarantee-works
+
+## Related
+
+- To see which cities, categories and jobs exist, or to read a page as Markdown: the `browse-local-services` skill (https://www.locallista.com/.well-known/agent-skills/index.json).
+- To connect an AI app to the MCP server: https://www.locallista.com/en/agents

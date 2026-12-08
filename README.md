@@ -69,7 +69,7 @@ Step by step for Cline and the other clients: [llms-install.md](llms-install.md)
 
 Example prompts: [examples/prompts.md](examples/prompts.md).
 
-How an agent should search and compare: [agent-skills/find-local-pros/SKILL.md](agent-skills/find-local-pros/SKILL.md).
+How an agent should search and compare: [agent-skills/find-local-pros/SKILL.md](agent-skills/find-local-pros/SKILL.md). How it should browse the cities, services and Markdown pages: [agent-skills/browse-local-services/SKILL.md](agent-skills/browse-local-services/SKILL.md). The site serves both, byte for byte, with an index: https://www.locallista.com/.well-known/agent-skills/index.json.
 
 ## What a logged-out agent can show
 
