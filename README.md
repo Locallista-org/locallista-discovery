@@ -100,7 +100,7 @@ These files are ready for the owner to submit. This repository does not publish 
 
 | File | Listing |
 | --- | --- |
-| [`server.json`](server.json) | Official MCP Registry (`registry.modelcontextprotocol.io`). Name `com.locallista/locallista`, version `1.1.0`, remote streamable HTTP on www. Schema `2025-12-11`. Domain verification is a later step for the owner. |
+| [`server.json`](server.json) | Official MCP Registry (`registry.modelcontextprotocol.io`). Published on 9 Dec 2026 as `com.locallista/locallista` using DNS verification. Version `1.1.0`, remote streamable HTTP on www. Schema `2025-12-11`. |
 | [`.mcp.json`](.mcp.json) | Cursor Directory. Points at `https://www.locallista.com/mcp`. |
 | [`llms-install.md`](llms-install.md) | Install steps for Cline and other agents. |
 | [`lhm.plugin.json`](lhm.plugin.json) | LobeHub plugin manifest (`identifier` `locallista`, `cloudEndpoint` on www, tools and resources taken from the live server). |
