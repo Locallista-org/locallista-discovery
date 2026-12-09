@@ -120,7 +120,7 @@ A small public REST API lists the cities Locallista covers. It is read-only and 
 curl -s "https://www.locallista.com/api/public/v1/markets"
 ```
 
-For search, jobs and guides, use the MCP server above.
+For search, jobs and guides, use the MCP server above, or the command line tool and JavaScript client in [`packages/locallista`](packages/locallista) (`npx locallista search plumber lisbon`; not published to npm yet).
 
 ## License
 
