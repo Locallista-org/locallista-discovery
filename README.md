@@ -39,7 +39,7 @@ The home page also sends these `Link` headers:
 
 Discovery files:
 
-- [API catalog](https://www.locallista.com/.well-known/api-catalog) (RFC 9727) names the MCP server. It is a linkset, not a REST or OpenAPI document.
+- [API catalog](https://www.locallista.com/.well-known/api-catalog) (RFC 9727, `application/linkset+json`) names the MCP server and the public read-only API, and links the API to its [OpenAPI 3.1 spec](https://www.locallista.com/openapi.json).
 - [MCP server card](https://www.locallista.com/.well-known/mcp/server-card.json): name `com.locallista/locallista`, version `1.1.0`, remote `https://www.locallista.com/mcp`.
 - [OAuth protected resource](https://www.locallista.com/.well-known/oauth-protected-resource/mcp) (RFC 9728), scope `contacts`.
 - [Authorization server](https://www.locallista.com/.well-known/oauth-authorization-server) (RFC 8414): authorization code, PKCE `S256`, public client registration.
@@ -53,7 +53,7 @@ In a browser that supports WebMCP, public Locallista pages also register in-page
 https://www.locallista.com/mcp
 ```
 
-Streamable HTTP, POST only. Search, job browse, markets, sign-in status and guide search work with no token. Contact details and "ask this business to get in touch" run only after the person signs in to their own free Locallista account and confirms. An agent never creates that account and never types a code or a password for them.
+Streamable HTTP. MCP clients POST to it. A browser that opens the address gets a short guide page (`Accept: text/markdown` or `/mcp.md` gives it as Markdown); any other GET returns HTTP 405. Search, job browse, markets, sign-in status and guide search work with no token. Contact details and "ask this business to get in touch" run only after the person signs in to their own free Locallista account and confirms. An agent never creates that account and never types a code or a password for them.
 
 Step by step for Cline and the other clients: [llms-install.md](llms-install.md). Tool inputs, outputs and live examples: [docs/mcp.md](docs/mcp.md).
 
@@ -100,15 +100,27 @@ These files are ready for the owner to submit. This repository does not publish 
 
 | File | Listing |
 | --- | --- |
-| [`server.json`](server.json) | Official MCP Registry (`registry.modelcontextprotocol.io`). Name `com.locallista/locallista`, version `1.1.0`, remote streamable HTTP on www. Schema `2025-12-11`. Domain verification is a later step for the owner. |
+| [`server.json`](server.json) | Official MCP Registry (`registry.modelcontextprotocol.io`). Published on 9 Dec 2026 as `com.locallista/locallista` using DNS verification. Version `1.1.0`, remote streamable HTTP on www. Schema `2025-12-11`. |
 | [`.mcp.json`](.mcp.json) | Cursor Directory. Points at `https://www.locallista.com/mcp`. |
 | [`llms-install.md`](llms-install.md) | Install steps for Cline and other agents. |
 | [`lhm.plugin.json`](lhm.plugin.json) | LobeHub plugin manifest (`identifier` `locallista`, `cloudEndpoint` on www, tools and resources taken from the live server). |
 | [`assets/logo.png`](assets/logo.png) | 400×400 PNG. Scaled from the public icon at https://www.locallista.com/android-chrome-512x512.png (512×512, large enough to use). The wordmark SVG on the site is 114×26, so it is not the square mark. |
 
-## Roadmap
+## Public read-only API
 
-A public read-only API is planned. There is no public REST API or OpenAPI document yet. Until then, use the MCP server and the Markdown pages above.
+A small public REST API lists the cities Locallista covers. It is read-only and needs no key or sign-in, and it never returns a business's contact details.
+
+| | |
+| --- | --- |
+| Endpoint | `GET https://www.locallista.com/api/public/v1/markets` (optional `limit` and `cursor`) |
+| Spec | [OpenAPI 3.1](https://www.locallista.com/openapi.json) |
+| Docs | [Locallista Public API](https://www.locallista.com/en/developers/api) |
+
+```bash
+curl -s "https://www.locallista.com/api/public/v1/markets"
+```
+
+For search, jobs and guides, use the MCP server above.
 
 ## License
 
