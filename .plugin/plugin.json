@@ -1,0 +1,22 @@
+{
+  "name": "locallista",
+  "displayName": "Locallista",
+  "description": "Find screened local professionals in Amsterdam, Barcelona, Lisbon, Luxembourg, Madrid and Singapore. Search businesses, browse jobs and read price guides with no sign-in. Remote MCP server, Streamable HTTP.",
+  "version": "1.1.0",
+  "homepage": "https://www.locallista.com/en/agents",
+  "repository": "https://github.com/Locallista-org/locallista-discovery",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Locallista",
+    "url": "https://www.locallista.com"
+  },
+  "keywords": [
+    "local-services",
+    "professionals",
+    "directory",
+    "marketplace",
+    "expats",
+    "remote-mcp"
+  ]
+}

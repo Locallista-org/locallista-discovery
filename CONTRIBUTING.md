@@ -21,7 +21,7 @@ Keep `server.json` `version` aligned with the server card and with `initialize` 
 - Use `www.locallista.com` URLs only.
 - Do not commit keys, tokens, or credentials. OAuth client secrets do not belong here. The public server uses public clients with PKCE (`token_endpoint_auth_method` `none`).
 - If you quote Locallista's review claim, copy it from the live `llms.txt` line. The current sentence is "Every review is 100% phone-verified."
-- Do not describe a public REST or OpenAPI document as available. A public read-only API is planned and is not published yet.
+- The public read-only API has one endpoint today, `GET https://www.locallista.com/api/public/v1/markets`, described at https://www.locallista.com/openapi.json and https://www.locallista.com/en/developers/api. Do not describe other REST endpoints as available until they are live in that spec.
 - Do not submit `server.json` or `lhm.plugin.json` to a registry from a pull request. The domain owner publishes those listings.
 
 The license for these docs and configs is MIT. See `LICENSE`.
