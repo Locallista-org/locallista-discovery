@@ -1,0 +1,33 @@
+name: Check locallista package
+
+on:
+  pull_request:
+    paths:
+      - 'packages/locallista/**'
+      - '.github/workflows/check-locallista-package.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/locallista
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Packed files hold no contact details and no internal host
+        run: |
+          npm pack --dry-run
+          if grep -rEIn 'mailto:|tel:|wa\.me|@[a-z0-9-]+\.[a-z]|api\.locallista' README.md package.json src dist; then
+            echo "Forbidden pattern found in the package" >&2
+            exit 1
+          fi
